@@ -1,0 +1,55 @@
+{
+  "name": "HGhub-Plugin (spatial)",
+  "description": "HPP 1.0 单文件数据源（自用镜像）",
+  "plugins": [
+    {
+      "id": "chengguo.source",
+      "name": "橙果短剧",
+      "version": "1.0.5",
+      "description": "橙果短剧（chengguodj.com）：首页分区、频道分页、搜索、详情与 HLS 直连；接口走 AES+签名，插件内自解；单分区失败自动跳过。",
+      "url": "../plugins/chengguo.source.js"
+    },
+    {
+      "id": "hanime16.source",
+      "name": "H動漫 hanime16",
+      "version": "1.0.1",
+      "description": "hanime16 数据源：首页分区、类型与排序、搜索、详情，直连 1080P/720P/480P。",
+      "url": "../plugins/hanime16.source.js"
+    },
+    {
+      "id": "huangguo.source",
+      "name": "黄果短剧",
+      "version": "2.0.0",
+      "description": "黄果短剧（huangguotv.tv）：同域 /data/catalog 静态目录 + ops 首页布局，原创短剧/AI短剧/AI漫剧、真人/动漫/精选AV、榜单与标签筛选、详情选集与 HLS 直连；封面为 media CDN 明文 WebP，分片 AES-128 密钥由播放器按剧集地址自动取用。",
+      "url": "../plugins/huangguo.source.js"
+    },
+    {
+      "id": "iqiyizy.source",
+      "name": "爱奇艺资源站",
+      "version": "1.0.2",
+      "description": "爱奇艺资源站（iqiyizy.com）采集接口单文件数据源：首页分区、电影/剧集/综艺/动漫分类树、关键词搜索、详情与 m3u8 直连播放；7 万条片库，父栏目按子栏目顺序走通全部条目。",
+      "url": "../plugins/iqiyizy.source.js"
+    },
+    {
+      "id": "lovebox.source",
+      "name": "18PORNY",
+      "version": "1.0.2",
+      "description": "18PORNY（lovebox.xm0108.lol / 18porny.cloud）：MacCMS + ys002 模板，分区与子分类分页、短剧集库、关键词搜索、单集详情与选集、HLS 直连。播放页为 Nuxt 服务端渲染，m3u8 直链内嵌在序列化状态里，密钥与切片都是绝对地址，不需要额外请求头。",
+      "url": "../plugins/lovebox.source.js"
+    },
+    {
+      "id": "yeguo.source",
+      "name": "野果短剧",
+      "version": "1.0.0",
+      "description": "野果短剧（yeguodj.com）单文件数据源：Nuxt 站，数据走 /api.php 的 POST JSON 接口；响应是 AES-128-CBC 加密的 JSON，插件用宿主原生 crypto 解密并校验 md5(sha256()) 签名；封面同样 AES 密文，交给宿主原生 transform 解密；首页给推荐轮播与 7 个推荐模块；分类包括探索（主题 / 设定 / 背景 / 时间 / 推荐 五个多维筛选）、排行榜（周榜 / 月榜）与原创；搜索、详情（全部分集与锁定状态）齐全；播放为 HLS，分片 AES-128，播放地址需 /api/playlet/play 换 auth_key（约 30 分钟有效）；主域名 yeguodj.com，备用 ygdj39.com；含成人内容，声明 mature",
+      "url": "../plugins/yeguo.source.js"
+    },
+    {
+      "id": "youzi.source",
+      "name": "柚子短剧",
+      "version": "1.0.1",
+      "description": "柚子短剧（youzidj.com）：首页五个分区、短剧/AI 成人/魔改/换脸分类分页、搜索、详情与 HLS 播放；多季作品按季拆分条目并各自取分集；播放前自动建立访客账户，并用 900 秒播放 Cookie 交给宿主媒体代理。",
+      "url": "../plugins/youzi.source.js"
+    }
+  ]
+}
