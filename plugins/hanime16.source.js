@@ -39,6 +39,7 @@ function cardsOf(root) {
     out.push(item);
   };
 
+  // A 型：首页行、排序页 —— div.video-item-container 内含 a.video-link
   for (const node of root.select('div.video-item-container')) {
     const link = node.first('a.video-link') || node.first('a');
     const id = (norm(link && link.attr('href')).match(/[?&]v=(\d+)/) || [])[1];
@@ -56,6 +57,7 @@ function cardsOf(root) {
     push(item);
   }
 
+  // B 型：类型页、搜索页 —— 外层 a 包着 div.home-rows-videos-div，标题在 .home-rows-videos-title
   for (const node of root.select('div.home-rows-videos-div')) {
     const anchor = node.parent();
     const id = (norm(anchor && anchor.attr('href')).match(/[?&]v=(\d+)/) || [])[1];
@@ -128,6 +130,7 @@ export default hg => {
       },
 
       async list(params, ctx) {
+        // 宿主点父分类时会直接传 'sort' / 'genre'，这两种要落到各自的第一个子项
         const raw = norm(params.categoryId).trim();
         let key;
         let value;
@@ -190,6 +193,7 @@ export default hg => {
           const desc = doc.first('meta[name="description"]');
           if (desc && desc.attr('content')) detail.description = norm(desc.attr('content'));
         }
+        // 真正的标签在 video-tags-wrapper 里，顶部导航的 genre 链接不是本片标签
         const tags = [];
         for (const link of doc.select('div.video-tags-wrapper a')) {
           const text = norm(link.text()).replace(/^#\s*/, '').replace(/\s*\(\d+\)\s*$/, '').trim();
